@@ -29,8 +29,8 @@ happening inside your database.
 
 However, this richness comes with a challenge: there are tons of introspection
 capabilities available. The ["Know Your ClickHouse"
-diagram](https://azat.sh/presentations/2022-know-your-clickhouse/) (inspired by
-Brendan Gregg's Linux performance tools) shows many of them, but it can be
+diagram](https://azat.sh/presentations/2022-know-your-clickhouse/Know-Your-ClickHouse.png)
+(inspired by Brendan Gregg's Linux performance tools) shows many of them, but it can be
 tricky to remember all of them, and manually querying multiple tables to
 correlate information can be tedious.
 
