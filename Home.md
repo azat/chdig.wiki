@@ -148,7 +148,7 @@ Let's walk through some real-world scenarios to see `chdig` in action.
 
 [![asciicast](https://github.com/azat/chdig/releases/download/v25.11.2/chdig-v25.11.2.gif)](https://asciinema.org/a/mi6kJppgIWTPedXsfHvNw9E12)
 
-### Monitoring Active Queries
+### Queries
 
 The main interface shows all running queries in real-time, with key metrics at a
 glance: execution time, memory usage, read rows, and more. You can quickly spot
@@ -188,13 +188,9 @@ across nodes, and identify cluster-wide patterns.
 
 *[Screenshot placeholder: Cluster view showing queries across multiple nodes]*
 
-### Diving into Query Details
+### Diej
 
-Select any query to see comprehensive details: full query text, execution
-stages, memory usage breakdown, read/write statistics, and more. Everything you
-need to understand what a query is doing and how it's performing.
-
-*[Screenshot placeholder: Query details view with full information]*
+*[Screenshot placeholder]*
 
 ## Under the Hood
 
