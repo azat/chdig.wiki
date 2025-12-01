@@ -89,20 +89,48 @@ This is particularly useful for:
 > customer data in stack traces or query parameters. End-to-end encryption
 > support is being tracked in [#202](https://github.com/azat/chdig/issues/202).
 
-### 3. Cluster Support
+### 3. Logs
+
+Debugging ClickHouse often means diving into server logs to understand what's
+happening under the hood. `chdig` provides a rich log viewer that brings
+ClickHouse's powerful logging capabilities into an interactive interface.
+
+The log viewer features:
+
+- **Syntax highlighting**: Log messages are color-coded by severity level (trace,
+  debug, info, warning, error, fatal) using the same highlighting that
+  `clickhouse-server` provides, making it easy to spot issues at a glance
+- **Advanced filtering**: Filter logs by severity level, logger name, thread ID,
+  query ID, and more. Quickly narrow down to the exact logs you need
+- **Real-time search**: Search through logs with pattern matching to find
+  specific events, errors, or operations
+- **Context-aware navigation**: Jump directly from a query to its related log
+  entries, or from a log entry to the query that generated it
+
+Beyond general server logs, `chdig` provides specialized log views for specific
+operations: query execution logs, per-table operation logs, merge activity,
+background task logs, and more. Each view is tailored to the context, showing
+only the relevant information you need.
+
+Whether you're tracking down a rare error, investigating slow query behavior, or
+monitoring system activity, the log viewer gives you the visibility you need
+without leaving the TUI. See the [demo](#demo) section for examples of log
+filtering and search in action.
+
+### 4. Cluster Support
 
 Working with a ClickHouse cluster? The `--cluster` flag aggregates data from
 all hosts in your cluster, giving you a unified view of what's happening across
 your entire infrastructure.
 
-### 4. Historical Analysis
+### 5. Historical Analysis
 
 With the `--history` flag, `chdig` includes data from rotated system tables.
 When ClickHouse changes the schema of a system table (like `system.query_log`),
 it rotates the old table to a versioned name (e.g., `system.query_log_1`,
 `system.query_log_2`).
 
-### 5. ClickHouse Client Compatibility
+### 6. ClickHouse Client Compatibility
 
 `chdig` supports the same configuration files and connection options as
 `clickhouse-client`, including:
@@ -154,7 +182,7 @@ The main interface shows all running queries in real-time, with key metrics at a
 glance: execution time, memory usage, read rows, and more. You can quickly spot
 long-running queries or resource-intensive operations.
 
-*[Screenshot placeholder: Main queries view showing active queries with metrics]*
+*[Screenshot placeholder]*
 
 ### Analyzing Query Performance with Flamegraphs
 
@@ -162,7 +190,7 @@ When you identify a slow query, generating a CPU flamegraph is just a keystroke
 away. The flamegraph reveals exactly where time is spent, making it easy to
 identify bottlenecks in query execution.
 
-*[Screenshot placeholder: CPU flamegraph of a query showing call stacks]*
+*[Screenshot placeholder]*
 
 ### Investigating Memory Usage
 
@@ -170,7 +198,7 @@ Memory flamegraphs help you understand allocation patterns and identify memory
 hotspots. This is invaluable when debugging out-of-memory issues or optimizing
 memory-intensive queries.
 
-*[Screenshot placeholder: Memory flamegraph showing allocation patterns]*
+*[Screenshot placeholder]*
 
 ### Exploring System Metrics
 
@@ -178,7 +206,7 @@ The metrics view provides comprehensive insight into ClickHouse internals:
 server metrics, query execution statistics, network activity, and more. All
 organized in a hierarchical view that's easy to navigate.
 
-*[Screenshot placeholder: System metrics view with categorized metrics]*
+*[Screenshot placeholder]*
 
 ### Cluster-Wide Visibility
 
@@ -186,9 +214,9 @@ With the `--cluster` flag, you can monitor all nodes in your cluster from a
 single interface. See which queries are running where, compare resource usage
 across nodes, and identify cluster-wide patterns.
 
-*[Screenshot placeholder: Cluster view showing queries across multiple nodes]*
+*[Screenshot placeholder]*
 
-### Diej
+### Working with logs
 
 *[Screenshot placeholder]*
 
