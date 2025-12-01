@@ -20,7 +20,7 @@ features.
 ## The Motivation
 
 The idea for `chdig` came from the everyday experience of digging into various
-ClickHouse issues. ClickHouse has incredibly comprehensive universe of
+ClickHouse issues. ClickHouse has an incredibly comprehensive universe of
 introspection capabilities through its system tables. From query profiling with
 `system.trace_log` and `system.stack_trace`, to query execution details in
 `system.query_log` and `system.processes`, to low-level metrics in dozens of
@@ -60,6 +60,34 @@ support. You can visualize:
 These flamegraphs use the same profiling data that ClickHouse collects through
 `system.trace_log` and `system.stack_trace`, but present it in an interactive,
 visual format that makes performance analysis much more intuitive.
+
+#### Sharing Flamegraphs
+
+Collaboration and issue reporting become significantly easier with `chdig`'s
+flamegraph sharing capability. When you encounter an interesting performance
+pattern or need to discuss a query's behavior with colleagues, you can export
+and share flamegraphs with just a few keystrokes.
+
+To share a flamegraph, use any action with `speedscope` in its name (check the
+actions menu or the [shortcuts
+documentation](https://github.com/azat/chdig/blob/main/Documentation/Actions.md#shortcuts)).
+The flamegraph data is uploaded to [pastila.nl](https://pastila.nl) (another
+service powered by ClickHouse) and rendered using
+[speedscope.app](https://www.speedscope.app/), giving you a shareable URL that
+anyone can view in their browser without needing ClickHouse or `chdig`
+installed.
+
+This is particularly useful for:
+- **Collaborative debugging**: Share performance bottlenecks with team members
+- **Issue reporting**: Attach flamegraphs to bug reports or support tickets
+- **Documentation**: Include performance analysis in runbooks and post-mortems
+- **Knowledge sharing**: Demonstrate query optimization techniques to colleagues
+
+> [!NOTE]
+> Flamegraph data is uploaded to pastila.nl over HTTPS but is not end-to-end
+> encrypted. Avoid sharing flamegraphs containing sensitive information such as
+> customer data in stack traces or query parameters. End-to-end encryption
+> support is being tracked in [#202](https://github.com/azat/chdig/issues/202).
 
 ### 3. Cluster Support
 
@@ -116,7 +144,57 @@ chdig
 
 ## Demo
 
+Let's walk through some real-world scenarios to see `chdig` in action.
+
 [![asciicast](https://github.com/azat/chdig/releases/download/v25.11.2/chdig-v25.11.2.gif)](https://asciinema.org/a/mi6kJppgIWTPedXsfHvNw9E12)
+
+### Monitoring Active Queries
+
+The main interface shows all running queries in real-time, with key metrics at a
+glance: execution time, memory usage, read rows, and more. You can quickly spot
+long-running queries or resource-intensive operations.
+
+*[Screenshot placeholder: Main queries view showing active queries with metrics]*
+
+### Analyzing Query Performance with Flamegraphs
+
+When you identify a slow query, generating a CPU flamegraph is just a keystroke
+away. The flamegraph reveals exactly where time is spent, making it easy to
+identify bottlenecks in query execution.
+
+*[Screenshot placeholder: CPU flamegraph of a query showing call stacks]*
+
+### Investigating Memory Usage
+
+Memory flamegraphs help you understand allocation patterns and identify memory
+hotspots. This is invaluable when debugging out-of-memory issues or optimizing
+memory-intensive queries.
+
+*[Screenshot placeholder: Memory flamegraph showing allocation patterns]*
+
+### Exploring System Metrics
+
+The metrics view provides comprehensive insight into ClickHouse internals:
+server metrics, query execution statistics, network activity, and more. All
+organized in a hierarchical view that's easy to navigate.
+
+*[Screenshot placeholder: System metrics view with categorized metrics]*
+
+### Cluster-Wide Visibility
+
+With the `--cluster` flag, you can monitor all nodes in your cluster from a
+single interface. See which queries are running where, compare resource usage
+across nodes, and identify cluster-wide patterns.
+
+*[Screenshot placeholder: Cluster view showing queries across multiple nodes]*
+
+### Diving into Query Details
+
+Select any query to see comprehensive details: full query text, execution
+stages, memory usage breakdown, read/write statistics, and more. Everything you
+need to understand what a query is doing and how it's performing.
+
+*[Screenshot placeholder: Query details view with full information]*
 
 ## Under the Hood
 
@@ -130,6 +208,21 @@ chdig
 The tool queries ClickHouse's system tables like `system.processes`,
 `system.query_log`, `system.trace_log`, and many others, then presents the data
 in an organized, interactive format.
+
+## Contributing Back to ClickHouse
+
+An interesting aspect of developing `chdig` has been the feedback loop with
+ClickHouse itself. While building this tool and exploring various introspection
+use cases, several gaps in ClickHouse's observability became apparent. This led
+to contributions back to ClickHouse to enhance its introspection capabilities:
+
+- Additional metrics and system table fields
+- Improved profiling data granularity
+- Better exposure of internal state for monitoring
+
+This symbiotic relationship means that `chdig` not only benefits from
+ClickHouse's rich introspection features but also helps drive improvements in
+those features, making ClickHouse itself more observable for everyone.
 
 ## Current Status and Future
 
@@ -155,10 +248,6 @@ visibility you need with the efficiency you want.
 
 Give it a try, and discover just how much easier ClickHouse introspection can
 be.
-
----
-
-*Get started with chdig today: [github.com/azat/chdig](https://github.com/azat/chdig)*
 
 ## See also
 
