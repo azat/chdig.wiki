@@ -32,7 +32,9 @@ capabilities available. The ["Know Your ClickHouse"
 diagram](https://azat.sh/presentations/2022-know-your-clickhouse/Know-Your-ClickHouse.png)
 (inspired by Brendan Gregg's Linux performance tools) shows many of them, but it can be
 tricky to remember all of them, and manually querying multiple tables to
-correlate information can be tedious.
+correlate information can be tedious. Add to that the need to write date filters
+for every system table query (`WHERE event_time > now() - INTERVAL ...`) to
+avoid scanning massive amounts of historical data, and the friction adds up quickly.
 
 `chdig` solves this by building on top of ClickHouse's excellent introspection
 foundation and providing an interactive interface that does the heavy lifting
@@ -119,9 +121,14 @@ filtering and search in action.
 
 ### 4. Cluster Support
 
-Working with a ClickHouse cluster? The `--cluster` flag aggregates data from
-all hosts in your cluster, giving you a unified view of what's happening across
-your entire infrastructure.
+In a ClickHouse cluster, metrics, logs, and query information are stored locally
+on each shard. To get a complete picture, you typically need to manually collect
+`query_id` (by `initial_query_id`) and query all shards using `cluster()` or
+`remote()` functions, then correlate the results yourself.
+
+`chdig` handles this automatically with the `--cluster` flag. It aggregates data
+from all hosts in your cluster, giving you a unified view of what's happening
+across your entire infrastructure without the manual overhead.
 
 ### 5. Historical Analysis
 
@@ -172,9 +179,11 @@ chdig
 
 ## Demo
 
+_`chdig` version for this demo was 25.12_
+
 Let's walk through some real-world scenarios to see `chdig` in action.
 
-[![asciicast](https://github.com/azat/chdig/releases/download/v25.11.2/chdig-v25.11.2.gif)](https://asciinema.org/a/mi6kJppgIWTPedXsfHvNw9E12)
+[![asciicast](https://github.com/azat/chdig/releases/download/v25.12.1/chdig-v25.12.1.gif)](https://asciinema.org/a/GDOqwfIuNUyG1pMjsmj94JnJM)
 
 ### Queries
 
@@ -184,7 +193,14 @@ long-running queries or resource-intensive operations.
 
 *[Screenshot placeholder]*
 
-### Analyzing Query Performance with Flamegraphs
+Here you can see:
+
+- List of "slow" queries
+- Profile events for queries
+- EXPLAIN PIPELINE
+- EXPLAIN INDEXES
+
+### Analyzing Performance with Flamegraphs
 
 When you identify a slow query, generating a CPU flamegraph is just a keystroke
 away. The flamegraph reveals exactly where time is spent, making it easy to
@@ -192,19 +208,14 @@ identify bottlenecks in query execution.
 
 *[Screenshot placeholder]*
 
+Let's look at two flamegrpahs CPU and Real:
+- As you can see only Real show locks
+
 ### Investigating Memory Usage
 
 Memory flamegraphs help you understand allocation patterns and identify memory
 hotspots. This is invaluable when debugging out-of-memory issues or optimizing
 memory-intensive queries.
-
-*[Screenshot placeholder]*
-
-### Exploring System Metrics
-
-The metrics view provides comprehensive insight into ClickHouse internals:
-server metrics, query execution statistics, network activity, and more. All
-organized in a hierarchical view that's easy to navigate.
 
 *[Screenshot placeholder]*
 
@@ -232,6 +243,8 @@ across nodes, and identify cluster-wide patterns.
 The tool queries ClickHouse's system tables like `system.processes`,
 `system.query_log`, `system.trace_log`, and many others, then presents the data
 in an organized, interactive format.
+
+It's also a single static binary, making it very easy to use.
 
 ## Contributing Back to ClickHouse
 
