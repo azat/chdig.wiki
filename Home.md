@@ -106,8 +106,6 @@ The log viewer features:
   query ID, and more. Quickly narrow down to the exact logs you need
 - **Real-time search**: Search through logs with pattern matching to find
   specific events, errors, or operations
-- **Context-aware navigation**: Jump directly from a query to its related log
-  entries, or from a log entry to the query that generated it
 
 Beyond general server logs, `chdig` provides specialized log views for specific
 operations: query execution logs, per-table operation logs, merge activity,
@@ -181,55 +179,34 @@ chdig
 
 _`chdig` version for this demo was 25.12_
 
-Let's walk through some real-world scenarios to see `chdig` in action.
-
 [![asciicast](https://github.com/azat/chdig/releases/download/v25.12.1/chdig-v25.12.1.gif)](https://asciinema.org/a/GDOqwfIuNUyG1pMjsmj94JnJM)
 
-### Queries
+## Example
 
-The main interface shows all running queries in real-time, with key metrics at a
-glance: execution time, memory usage, read rows, and more. You can quickly spot
-long-running queries or resource-intensive operations.
+Let's walk through some real-world scenarios to see `chdig` in action.
 
-*[Screenshot placeholder]*
+[![asciicast](https://github.com/user-attachments/assets/fa03a5da-e439-4363-b1ed-e38df3cc6c65)](https://asciinema.org/a/fBy4tgXvEuLT1JYASOZEHj5r9)
 
-Here you can see:
+_Note: the terminal capture is converted to `gif` here. Click the link to use the interactive player where you can pause and navigate._
 
-- List of "slow" queries
-- Profile events for queries
-- EXPLAIN PIPELINE
-- EXPLAIN INDEXES
+Here's the workflow:
+- Opened "Last queries"
+- Filtered by '%azat%' to show only queries executed by me in the last hour
+- Removed unnecessary columns (middle mouse button)
+- Resized columns (drag with mouse)
 
-### Analyzing Performance with Flamegraphs
-
-When you identify a slow query, generating a CPU flamegraph is just a keystroke
-away. The flamegraph reveals exactly where time is spent, making it easy to
-identify bottlenecks in query execution.
-
-*[Screenshot placeholder]*
-
-Let's look at two flamegrpahs CPU and Real:
-- As you can see only Real show locks
-
-### Investigating Memory Usage
-
-Memory flamegraphs help you understand allocation patterns and identify memory
-hotspots. This is invaluable when debugging out-of-memory issues or optimizing
-memory-intensive queries.
-
-*[Screenshot placeholder]*
-
-### Cluster-Wide Visibility
-
-With the `--cluster` flag, you can monitor all nodes in your cluster from a
-single interface. See which queries are running where, compare resource usage
-across nodes, and identify cluster-wide patterns.
-
-*[Screenshot placeholder]*
-
-### Working with logs
-
-*[Screenshot placeholder]*
+Now let's dig into a particular query:
+- Read logs for the query execution
+- Looked at `DB::Exception` entries for any errors
+- Filtered by specific logger (`executeQuery`) to focus on query execution
+- Query profile events - ProfileEvents from system.query_log displayed as a table
+- Query details - all columns including previously removed ones
+- CPU flamegraph: **42%** executing functions, **33%** aggregation, **20%** reading
+- Real time flamegraph shows the difference: **~4%** reading from network (not visible in CPU flamegraph since network I/O doesn't consume CPU while polling)
+- `EXPLAIN SYNTAX` - nicely formatted query
+- `EXPLAIN PLAN` - query execution plan
+- `EXPLAIN PIPELINE` - pipeline visualization
+- Query processors - confirms the proportions seen in the CPU flamegraph
 
 ## Under the Hood
 
