@@ -191,7 +191,7 @@ _Note: the terminal capture is converted to `gif` here. Click the link to use th
 
 Here's the workflow:
 - Opened "Last queries"
-- Filtered by '%azat%' to show only queries executed by me in the last hour
+- Filtered by `%azat%` to show only queries executed by me in the last hour
 - Removed unnecessary columns (middle mouse button)
 - Resized columns (drag with mouse)
 
